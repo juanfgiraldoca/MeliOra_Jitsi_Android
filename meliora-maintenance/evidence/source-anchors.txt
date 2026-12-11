@@ -1,0 +1,148 @@
+
+--- react/features/toolbox/components/native/ToggleCameraButton.ts ---
+2694e95996c5a4dd41f3bb77ab69020ab6d12c57206ed743d41e887618b32e09
+6: import { toggleCameraFacingMode } from '../../../base/media/actions';
+22:      * Whether video is currently muted or not.
+42:     override _handleClick() {
+43:         this.props.dispatch(toggleCameraFacingMode());
+
+--- react/features/base/media/actions.ts ---
+6caf443df306b8c1f1080ab0e52637ffb1e18959bbd3b0fdd5a20e32160bef60
+19:     TOGGLE_CAMERA_FACING_MODE
+265:  *     type: TOGGLE_CAMERA_FACING_MODE
+268: export function toggleCameraFacingMode() {
+270:         type: TOGGLE_CAMERA_FACING_MODE
+280:  *     type: TOGGLE_CAMERA_FACING_MODE,
+
+--- react/features/base/tracks/middleware.any.ts ---
+fa41ee9509fe6c982b850b5302af3aac8dd261a736b3bff6cb104a781f30e0e1
+10:     TOGGLE_CAMERA_FACING_MODE
+80:     case TOGGLE_CAMERA_FACING_MODE: {
+85:             // XXX MediaStreamTrack._switchCamera is a custom function
+89:             jitsiTrack._switchCamera();
+
+--- react/features/base/tracks/middleware.native.ts ---
+efad024251aa7673f56d4d50d5006306097ff2d909f5e4ff1e1785bd79912dc7
+
+--- react/features/base/tracks/actions.any.ts ---
+c1e0187569261365f2313f6a8a24228204176b82fd73fb9a73971bc40f17e603
+59:         const setMuted = newTrack.isVideoTrack()
+67:         dispatch(setMuted(isMuted));
+317: export function replaceLocalTrack(oldTrack: any, newTrack: any, conference?: IJitsiConference) {
+325:             await conference.replaceTrack(oldTrack, newTrack);
+355:             const setMuted = newTrack.isVideoTrack()
+365:             dispatch(setMuted(isMuted));
+
+--- android/sdk/src/main/java/org/jitsi/meet/sdk/ReactHostHolder.java ---
+350020447dcb344978bd2a01390877068279a4275e8c9492bc7ab3df6f865e7c
+89:     static List<ReactPackage> getReactNativePackages() {
+106:             new com.oney.WebRTCModule.WebRTCModulePackage(),
+238:             getReactNativePackages(),
+
+--- node_modules/react-native-webrtc/src/MediaStreamTrack.ts ---
+2bb49774c85c54684dbdce80322608de8999b13a27b36db4ad9be7cd1db3524f
+135:      * @deprecated Use applyConstraints instead.
+137:     _switchCamera(): void {
+151:         this.applyConstraints(constraints);
+208:     async applyConstraints(constraints?: MediaTrackConstraints): Promise<void> {
+
+--- node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/GetUserMediaImpl.java ---
+df4ed0739789985616d0721248791255942eb99c07e774ce66c88b7ff39d7e5a
+110:         PeerConnectionFactory pcFactory = webRTCModule.mFactory;
+223:             videoTrack = createVideoTrack(cameraCaptureController);
+248:                 track.videoCaptureController.startCapture();
+250:                 track.videoCaptureController.stopCapture();
+386:         MediaStream mediaStream = webRTCModule.mFactory.createLocalMediaStream(streamId);
+438:         return createVideoTrack(screenCaptureController);
+441:     VideoTrack createVideoTrack(AbstractVideoCaptureController videoCaptureController) {
+449:         PeerConnectionFactory pcFactory = webRTCModule.mFactory;
+463:         VideoSource videoSource = pcFactory.createVideoSource(videoCapturer.isScreencast());
+466:         VideoTrack track = pcFactory.createVideoTrack(id, videoSource);
+468:         track.setEnabled(true);
+471:         videoCaptureController.startCapture();
+561:                     if (videoCaptureController.stopCapture()) {
+
+--- node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java ---
+595bdfbf50427a347e5dd2b000f1d70d8314b6e1251345b4c7499b6c3ec2d2e9
+884:     public void mediaStreamTrackSetEnabled(int pcId, String id, boolean enabled) {
+888:                 Log.d(TAG, "mediaStreamTrackSetEnabled() could not find track " + id);
+896:             getUserMediaImpl.mediaStreamTrackSetEnabled(id, enabled);
+901:     public void mediaStreamTrackApplyConstraints(String id, ReadableMap constraints, Promise promise) {
+907:                 promise.reject(new Exception("mediaStreamTrackApplyConstraints() could not find track " + id));
+
+--- node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/CameraCaptureController.java ---
+d4c9ea7704e8fa5c4d2fc9cc1b659e825f31444023a98b817dbe3a87cc1c3378
+91:     public void applyConstraints(ReadableMap constraints, @Nullable Consumer<Exception> onFinishedCallback) {
+177:             capturer.switchCamera(new CameraVideoCapturer.CameraSwitchHandler() {
+
+--- node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/AbstractVideoCaptureController.java ---
+eecf77c8fa9fcbe72c0b86dfad236fb9d30417505d3e60626d31085f7e27b30e
+42:         videoCapturer = createVideoCapturer();
+81:     public void startCapture() {
+83:             videoCapturer.startCapture(targetWidth, targetHeight, targetFps);
+89:     public boolean stopCapture() {
+91:             videoCapturer.stopCapture();
+98:     public void applyConstraints(ReadableMap constraints, @Nullable Consumer<Exception> onFinishedCallback) {
+101:                     new UnsupportedOperationException("This video track does not support applyConstraints."));
+109:     protected abstract VideoCapturer createVideoCapturer();
+
+--- node_modules/lib-jitsi-meet/dist/esm/modules/RTC/JitsiLocalTrack.js ---
+96174e5609da3aa86fbe53aebaecfb869b0ed035130773e0a6a86a025635f905
+174:      * Adds stream to conference and marks it as "unmute" operation.
+179:     _addStreamToConferenceAsUnmute() {
+217:         this._setHandler('track_mute', () => {
+221:         this._setHandler('track_unmute', () => {
+249:      * invocations of {@link #_setMuted} and, consequently, {@link #mute} and/or {@link #unmute} will be resolved in a
+252:      * @param {boolean} muted - The value to invoke <tt>_setMuted</tt> with.
+256:     _queueSetMuted(muted) {
+257:         const setMuted = this._setMuted.bind(this, muted);
+262:      * Removes stream from conference and marks it as "mute" operation.
+277:      * Mutes / unmutes this track.
+279:      * @param {boolean} muted - If <tt>true</tt>, this track will be muted; otherwise, this track will be unmuted.
+283:     _setMuted(muted) {
+284:         if (this.isMuted() === muted && this.videoType !== VideoType.DESKTOP) {
+291:         // A function that will print info about muted status transition
+292:         const logMuteInfo = () => logger.info(`Mute ${this}: ${muted}`);
+293:         // In React Native we mute the camera by setting track.enabled but that doesn't
+294:         // work for screen-share tracks, so do the remove-as-mute for those.
+296:         // In the multi-stream mode, desktop tracks are muted from jitsi-meet instead of being removed from the
+302:             // If we have a stream effect that implements its own mute functionality, prioritize it before
+303:             // normal mute e.g. the stream effect that implements system audio sharing has a custom
+304:             // mute state in which if the user mutes, system audio still has to go through.
+306:                 this._streamEffect.setMuted(muted);
+309:                 this.track.enabled = !muted;
+312:         else if (muted) {
+356:                     // unmute, but let's not crash here
+358:                         logger.warn(`${this}: video type has changed after unmute!`, this.videoType, streamInfo.videoType);
+369:                     logger.error(`Attach media failed for ${this} on video unmute!`);
+371:                 return this._addStreamToConferenceAsUnmute();
+376:             this._sendMuteStatus(muted);
+378:             RTCStats.sendStatsEntry(event, null, muted);
+441:      * Switches the camera facing mode if the WebRTC implementation supports the custom MediaStreamTrack._switchCamera
+451:     _switchCamera() {
+454:             && typeof this.track._switchCamera === 'function') {
+455:             this.track._switchCamera();
+507:      * Sends mute status for a track to conference if any.
+509:      * @param {boolean} mute - If track is muted.
+513:     _sendMuteStatus(mute) {
+515:             this.conference._setTrackMuteStatus(this, mute) && this.conference.room.sendPresence();
+605:             // If a video track is muted the readyState will be ended, that's why we need to rely only on the
+620:      * Returns <tt>true</tt> - if the stream is muted and <tt>false</tt> otherwise.
+622:      * @returns {boolean} <tt>true</tt> - if the stream is muted and <tt>false</tt> otherwise.
+625:         // this.stream will be null when we mute local video on Chrome
+632:         // If currently used stream effect has its own muted state, use that.
+640:      * (because of mute or another reason) this method will return false.
+641:      * NOTE: This method doesn't indicate problem with the streams directly. For example in case of video mute the
+654:         // In older version of the spec there is no muted property and readyState can have value muted. In the latest
+655:         // versions readyState can have values "live" and "ended" and there is muted boolean property. If the stream is
+656:         // muted that means that we aren't receiving any data from the source. We want to notify the users for error if
+657:         // the stream is muted or ended on it's creation.
+661:             && (!('muted' in track) || track.muted !== true));
+664:      * Asynchronously mutes this track.
+668:     mute() {
+720:         // even if the track is muted. Where as for video the actual track doesn't exists if it's muted.
+812:      * Asynchronously unmutes this track.
+816:     unmute() {
+825:     async applyConstraints(constraints) {
+855:             logger.debug(`applyConstraints for track ${this} with constraints: ${JSON.stringify(constraints)}`);
+870:             logger.error(`applyConstraints failed for track ${this} with constraints: ${JSON.stringify(constraints)}: `, error);

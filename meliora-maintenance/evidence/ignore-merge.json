@@ -1,0 +1,32 @@
+{
+  "exact_duplicate_rules_removed": 9,
+  "master_rules_sha256": "bcd2bb92e7f318e0c06dfb1242834750f88b271fca2a9327726fce46f70c01eb",
+  "merged_gitignore_sha256": "857798f302b286e97c3e9ccc8b4f00367d28da134cbf2f0a97c890f6864d6c6b",
+  "nested_ignored_upstream_files": [],
+  "protected_upstream_files": [
+    "android/app/debug.keystore",
+    "react-native-sdk/android/src/main/AndroidManifest.xml",
+    "react-native-sdk/android/src/main/java/org/jitsi/meet/sdk/JMOngoingConferenceModule.java",
+    "react-native-sdk/android/src/main/java/org/jitsi/meet/sdk/JMOngoingConferenceService.java",
+    "react-native-sdk/android/src/main/java/org/jitsi/meet/sdk/JitsiMeetReactNativePackage.java",
+    "react-native-sdk/android/src/main/java/org/jitsi/meet/sdk/RNOngoingNotification.java",
+    "tests/prosody/fixtures/test-asap-private.pem",
+    "tests/prosody/fixtures/test-asap-public.pem",
+    "tests/prosody/fixtures/test-system-asap-private.pem",
+    "tests/prosody/fixtures/test-system-asap-public.pem",
+    "tests/tsconfig.json"
+  ],
+  "reopened_directories": [
+    "react-native-sdk/android/src",
+    "react-native-sdk/android/src/main",
+    "react-native-sdk/android/src/main/java",
+    "react-native-sdk/android/src/main/java/org",
+    "react-native-sdk/android/src/main/java/org/jitsi",
+    "react-native-sdk/android/src/main/java/org/jitsi/meet",
+    "react-native-sdk/android/src/main/java/org/jitsi/meet/sdk"
+  ],
+  "upstream_gitignore_sha256": "58767b9f4a87dda68c2fc81248132c129315dcc4a333b6094f355bfae17dfd49",
+  "upstream_nested_ignore_files": [
+    "tests/prosody/.gitignore"
+  ]
+}

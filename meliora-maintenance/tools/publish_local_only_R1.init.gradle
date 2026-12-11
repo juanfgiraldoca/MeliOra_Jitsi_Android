@@ -1,0 +1,37 @@
+import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
+import org.gradle.api.publish.maven.tasks.PublishToMavenLocal
+
+// The original guard required :sdk even in the included RN plugin build.
+// Require it only in the expected top-level build; never permit publication
+// from an included build. Every Maven destination must be the lab repository.
+def currentBuild = gradle
+currentBuild.taskGraph.whenReady { graph ->
+    def uri = new URI(System.getenv('MVN_REPO'))
+    if (uri.scheme != 'file') throw new GradleException('Only file: repository permitted')
+    def expected = new File(uri).canonicalFile
+    def expectedRoot = new File(System.getenv('MELIORA_EXPECTED_ANDROID_ROOT')).canonicalFile
+    def actualRoot = currentBuild.rootProject.projectDir.canonicalFile
+    def tasks = graph.allTasks.findAll { it instanceof PublishToMavenRepository }
+    graph.allTasks.each { t ->
+        if (t instanceof PublishToMavenLocal) throw new GradleException('Global mavenLocal prohibited: ' + t.path)
+        if (t instanceof PublishToMavenRepository) {
+            def u = t.repository.url
+            if (u.scheme != 'file' || new File(u).canonicalFile != expected)
+                throw new GradleException('Non-lab Maven publication prohibited: ' + t.path)
+            if (t.project.rootProject.projectDir.canonicalFile != expectedRoot)
+                throw new GradleException('Publication outside expected build prohibited: ' + t.path)
+        }
+    }
+    if (currentBuild.parent != null) {
+        if (!tasks.isEmpty()) throw new GradleException('Included-build publication prohibited: ' + actualRoot)
+        println 'PUBLISH_GUARD_INCLUDED_OK root=' + actualRoot + ' tasks=' + graph.allTasks.size()
+        return
+    }
+    if (actualRoot != expectedRoot) throw new GradleException('Unexpected top-level build: ' + actualRoot)
+    def sdk = tasks.findAll { t -> t.project.path == ':sdk' && t.publication.groupId == 'org.jitsi.react' && t.publication.artifactId == 'jitsi-meet-sdk' && t.publication.version == '13.1.1' }
+    if (sdk.size() != 1) throw new GradleException('Expected one SDK 13.1.1 publication; found ' + sdk.size())
+    if (!tasks.any { t -> t.project.path == ':react-native-webrtc' && t.publication.groupId == 'com.facebook.react' && t.publication.artifactId == 'react-native-webrtc' && t.publication.version.startsWith('124.0.8-jitsi-') })
+        throw new GradleException('Expected RN WebRTC bridge publication absent')
+    tasks.each { t -> println 'PUBLISH_LOCAL_TASK ' + t.path + ' ' + t.publication.groupId + ':' + t.publication.artifactId + ':' + t.publication.version + ' -> ' + t.repository.url }
+    println 'PUBLISH_GUARD_ROOT_OK publications=' + tasks.size() + ' root=' + actualRoot
+}

@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: two internals toggle both directions; no BFL
+ok 1 - two internals toggle both directions; no BFL
+  ---
+  duration_ms: 2.817184
+  type: 'test'
+  ...
+# Subtest: three explicit choices, appearance never auto selects
+ok 2 - three explicit choices, appearance never auto selects
+  ---
+  duration_ms: 1.555824
+  type: 'test'
+  ...
+# Subtest: BFL only after confirmed switch
+ok 3 - BFL only after confirmed switch
+  ---
+  duration_ms: 0.409451
+  type: 'test'
+  ...
+# Subtest: loss restores previous internal, reconnection never selects BFL
+ok 4 - loss restores previous internal, reconnection never selects BFL
+  ---
+  duration_ms: 0.626053
+  type: 'test'
+  ...
+# Subtest: muted selection and fallback remain muted
+ok 5 - muted selection and fallback remain muted
+  ---
+  duration_ms: 0.405595
+  type: 'test'
+  ...
+# Subtest: mute during pending switch is authoritative
+ok 6 - mute during pending switch is authoritative
+  ---
+  duration_ms: 0.364102
+  type: 'test'
+  ...
+# Subtest: loss while BFL switch pending revokes commit; recovery serialized
+ok 7 - loss while BFL switch pending revokes commit; recovery serialized
+  ---
+  duration_ms: 0.358358
+  type: 'test'
+  ...
+# Subtest: generation replacement while BFL selected requires explicit consent again
+ok 8 - generation replacement while BFL selected requires explicit consent again
+  ---
+  duration_ms: 0.306283
+  type: 'test'
+  ...
+# Subtest: staleness at threshold and recovery
+ok 9 - staleness at threshold and recovery
+  ---
+  duration_ms: 1.236181
+  type: 'test'
+  ...
+# Subtest: stale menu token rejected after loss and reacquisition same generation
+ok 10 - stale menu token rejected after loss and reacquisition same generation
+  ---
+  duration_ms: 0.791854
+  type: 'test'
+  ...
+# Subtest: old observations and duplicate ACK do not undo current state
+ok 11 - old observations and duplicate ACK do not undo current state
+  ---
+  duration_ms: 0.334415
+  type: 'test'
+  ...
+# Subtest: double tap while busy is rejected
+ok 12 - double tap while busy is rejected
+  ---
+  duration_ms: 0.207272
+  type: 'test'
+  ...
+# Subtest: failed BFL switch fails closed and tries internal once
+ok 13 - failed BFL switch fails closed and tries internal once
+  ---
+  duration_ms: 0.267854
+  type: 'test'
+  ...
+# Subtest: switch away from BFL gates immediately even before ACK
+ok 14 - switch away from BFL gates immediately even before ACK
+  ---
+  duration_ms: 0.177417
+  type: 'test'
+  ...
+# Subtest: end invalidates pending permission and ignores late result
+ok 15 - end invalidates pending permission and ignores late result
+  ---
+  duration_ms: 0.164685
+  type: 'test'
+  ...
+# Subtest: bad metadata unavailable; no internal fallback reports fault
+ok 16 - bad metadata unavailable; no internal fallback reports fault
+  ---
+  duration_ms: 0.241684
+  type: 'test'
+  ...
+# Subtest: one internal does not toggle to BFL without explicit choice
+ok 17 - one internal does not toggle to BFL without explicit choice
+  ---
+  duration_ms: 0.259007
+  type: 'test'
+  ...
+# Subtest: large generation strings not rounded, invalid ages and clocks rejected
+ok 18 - large generation strings not rounded, invalid ages and clocks rejected
+  ---
+  duration_ms: 2.375898
+  type: 'test'
+  ...
+# Subtest: 10000 deterministic interleavings preserve privacy and one operation
+ok 19 - 10000 deterministic interleavings preserve privacy and one operation
+  ---
+  duration_ms: 14.975147
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 181.435362

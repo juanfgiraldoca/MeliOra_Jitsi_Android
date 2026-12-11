@@ -1,0 +1,92 @@
+{
+  "source_commit": "1a308a6873098c038cf264f3d8f5378bb975601b",
+  "archive_sha256": "d2e92431b16ee1e1c507c94033e343d5fc0f02d5916827e9dda7923fbe9816c5",
+  "comparison_sha256": "ce4a4a3f93390184b77010d98d16e4909dc6ae741f061a2923666386f26d8c5f",
+  "consumer_result_sha256": "8a0cee23e9e2d11d8c1cbd20f577aa52470381e18d82624958da3067a830bea1",
+  "aar_total": 27,
+  "aar_exact": 23,
+  "pom_normalized_equal": 27,
+  "javap_ok": true,
+  "javap_inspections": 26,
+  "anchor_disassembly_equal": {
+    "sdk": {
+      "org.jitsi.meet.sdk.JitsiMeetActivity.txt": true,
+      "org.jitsi.meet.sdk.JitsiMeetConferenceOptions.txt": true,
+      "org.jitsi.meet.sdk.ReactHostHolder.txt": true
+    },
+    "bridge": {
+      "com.oney.WebRTCModule.AbstractVideoCaptureController.txt": true,
+      "com.oney.WebRTCModule.CameraCaptureController.txt": true,
+      "com.oney.WebRTCModule.GetUserMediaImpl$TrackPrivate.txt": true,
+      "com.oney.WebRTCModule.GetUserMediaImpl.txt": true,
+      "com.oney.WebRTCModule.WebRTCModule.txt": true,
+      "com.oney.WebRTCModule.WebRTCModuleOptions.txt": true
+    }
+  },
+  "different_aars": [
+    {
+      "official": "com.facebook.react:react-native-gesture-handler:2.28.0-jitsi-23970603",
+      "rebuilt": "com.facebook.react:react-native-gesture-handler:2.28.0-jitsi-25068000",
+      "official_sha256": "bdc8f026a90b839b334b4c2fae20abef8c9f8733c7b0545a87b0428f95b044c7",
+      "rebuilt_sha256": "c5a9df753a381d04ecfe600043b984da818baf4976487591e90af29d165c75f3"
+    },
+    {
+      "official": "com.facebook.react:react-native-screens:4.17.1-jitsi-23970603",
+      "rebuilt": "com.facebook.react:react-native-screens:4.17.1-jitsi-25068000",
+      "official_sha256": "2155d08e684d3924d7fc6ee4c001f8a7e2a87be464e763038c375e404a53aecc",
+      "rebuilt_sha256": "cf441dba4b01f9a79d5ed194c3504832f747417495d61cf36bac9a467f848e24"
+    },
+    {
+      "official": "com.facebook.react:react-native-worklets-core:1.6.2-jitsi-23970603",
+      "rebuilt": "com.facebook.react:react-native-worklets-core:1.6.2-jitsi-25068000",
+      "official_sha256": "c7919e63594cf15b33955b11ab0aea908088207df165b0fdeddc3021755cc18c",
+      "rebuilt_sha256": "2c6c8dad6c043b3b822f0e503b830ff55435d02e7765bcac6f4f82aff6380dd5"
+    },
+    {
+      "official": "org.jitsi.react:jitsi-meet-sdk:13.1.1",
+      "rebuilt": "org.jitsi.react:jitsi-meet-sdk:13.1.1",
+      "official_sha256": "a8b6c0d85f789cd7d1efec6895e8b36562326f0cdd658297d0bf2e5c70945ebb",
+      "rebuilt_sha256": "8f0cce6bad2c7ac7240156874f1eedaceb125757b17782b29990021afdb6a20b"
+    }
+  ],
+  "consumer": {
+    "status": "CONSUMER_BUILD_OK",
+    "apk_sha256": "32e7850bac8d587d2e3f67bde572dc2b466acea17176dc5559cff67846e941e1",
+    "apk_payload_sha256": {
+      "AndroidManifest.xml": "50e09e1debe6cc86d9f8a5eb2abddbd24526c0869042bbc4d54eb4472fefd64c",
+      "assets/index.android.bundle": "23366a456d86faa32125f85d1bece4660eb6d633a29cfd17b4d3196a9611fdc1",
+      "classes.dex": "baf990bb513500f6cae366779bef5db5250560fc5a0e0436275aaf3586557914",
+      "lib/arm64-v8a/libjingle_peerconnection_so.so": "2d1f4c3aa2eb0f3769d5c52a8fa6186fc8a9249e97eacf73e637aa5ac3387269",
+      "lib/arm64-v8a/libjitsisdkmodules.so": "d50d02f6ee28ffff85a23269c93d0da8a0e68be9c8258167acdcf88aa9119492"
+    },
+    "graph": {
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "debugRuntimeClasspath": {
+          "expected_unique_artifacts": 171,
+          "actual_unique_artifacts": 171,
+          "expected_components": 181,
+          "actual_components": 181
+        },
+        "debugCompileClasspath": {
+          "expected_unique_artifacts": 155,
+          "actual_unique_artifacts": 155,
+          "expected_components": 163,
+          "actual_components": 163
+        }
+      }
+    },
+    "gradle": "9.5.0",
+    "java": "25.0.2",
+    "agp": "9.3.3",
+    "compileSdk": 37,
+    "minSdk": 30,
+    "targetSdk": 37,
+    "revision": "R2",
+    "manifest_sha256": "8823bb7f10239bff83fc2b040d9bef9a81dd94be30060534096ed4169cdcdbf0",
+    "resolution_mode": "exclusive rebuilt Maven + audited Gradle cache offline",
+    "note": "Compile and packaging only; no installation or runtime AV proof"
+  },
+  "scope": "PREP-02 accepted compile/packaging only; JS/JNI residual not accepted for production integration; no AV runtime proof; A4 remains open."
+}
